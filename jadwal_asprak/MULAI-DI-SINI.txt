@@ -1,0 +1,65 @@
+JADWAL ASPRAK ILKOM-PILKOM
+
+PASANG SEKALI
+1. Pindahkan folder jadwal-asprak dari ZIP ke C:\laragon\www.
+   INSTALL.bat harus terlihat langsung di dalam folder jadwal-asprak.
+   Kalau ada folder lama dengan nama yang sama, ganti namanya dahulu
+   menjadi jadwal-asprak-lama agar berkas latihan lama tetap tersimpan.
+2. Nyalakan MySQL di Laragon. Hentikan server PHP lama di port 8000
+   dengan Ctrl+C pada terminal lama jika masih berjalan.
+3. Buka Terminal Laragon dan jalankan:
+      cd /d C:\laragon\www\jadwal-asprak
+      INSTALL.bat
+   Saat diminta password, masukkan sandi MySQL root. Tekan Enter jika
+   sandi root kosong. Pemasangan membuat database baru jadwal_asprak.
+4. Jalankan JALANKAN.bat. Biarkan terminalnya terbuka, lalu buka
+   http://localhost:8000/ di browser.
+
+BUKA KEMBALI
+Nyalakan MySQL dan jalankan JALANKAN.bat dari Terminal Laragon.
+Gunakan PHP 8.1+ dengan mysqli/mysqlnd dan MySQL 8.
+
+AKUN DEMO
+Dosen Ilkom   dosen@example.test
+Dosen Pilkom  dosen.pilkom@example.test
+Rani          rani@example.test
+Dimas         dimas@example.test
+Sinta         sinta@example.test
+Bagas         bagas@example.test
+
+Sandi semua akun web demo adalah DemoAsprak2026!
+
+DATA PRESENTASI
+Tanggal awal dibuat untuk sehari setelah pemasangan.
+Ilkom A   13.00-14.30   Lab Komputer 1   Rani dan Dimas
+Pilkom A  09.00-10.30   Lab Komputer 1   Sinta dan Bagas
+Setiap dosen melihat kelasnya sendiri. Satu peramban dapat membuka
+akun dosen di jendela biasa dan akun asprak di Incognito.
+
+DEMO LIMA MENIT
+1. Masuk sebagai dosen Ilkom. Buka Demo Presentasi (Pertemuan 99).
+   Dimas sudah mengajukan izin sebagai bagian dari data awal.
+2. Di Incognito, masuk sebagai Rani dan kirim izin untuk sesi yang sama.
+3. Kembali ke dosen, muat ulang, lalu buka Simpan keputusan sesi.
+   Kirim usulan pukul 15.00-16.30 pada tanggal dan lab yang sama.
+4. Kembali ke Rani, muat ulang, pilih Bisa hadir dan simpan tanggapan.
+5. Kembali ke dosen, muat ulang, klik Tetapkan jadwal baru,
+   lalu tunjukkan riwayat versi jadwal.
+Untuk latihan lagi, buat pertemuan baru dan siapkan izin Dimas
+pada sesi tersebut. Jadwal 15.00-16.30 bisa diganti dengan jam kosong.
+
+KALAU DITANYA TENTANG PILKOM
+"Pilkom punya akun dosen, pasangan asprak, dan jam praktikum sendiri.
+Untuk demo ini saya tunjukkan alur penjadwalan ulang lewat kelas Ilkom."
+
+ISI FOLDER
+public/      Halaman dan logika PHP serta CSS.
+setup/       Skrip pemasangan database dan contoh kueri rekap.
+storage/     Tempat lampiran yang diunggah lewat aplikasi.
+INSTALL.bat  Pemasangan database dari Terminal Laragon.
+JALANKAN.bat Server PHP lokal dengan folder public sebagai akar web.
+
+Tambah asisten berarti menugaskan pemilik akun yang sudah terdaftar.
+Akun demo tersedia saat pemasangan. Aplikasi memeriksa bentrok ruang,
+kelas, dosen, dan asisten pada jadwal aktif ketika jadwal dibuat,
+diusulkan, atau ditetapkan.

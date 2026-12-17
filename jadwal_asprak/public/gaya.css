@@ -1,0 +1,180 @@
+/* Palet dan ukuran dasar dipakai pada semua halaman, termasuk rekap. */
+:root {
+    color-scheme: light;
+    --latar: #f8f6fc;
+    --putih: #fff;
+    --teks: #302747;
+    --redup: #665e78;
+    --garis: #e7e0ee;
+    --ungu: #6744a4;
+    --ungu-gelap: #513386;
+    --lavender: #f0e9fa;
+    --mint: #e3f5ec;
+    --hijau: #245d47;
+    --merah: #9a3047;
+    --merah-muda: #fff0f3;
+    --kuning: #fff1d6;
+    --cokelat: #764c1d;
+    --radius: 18px;
+}
+
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    color: var(--teks);
+    background: var(--latar);
+    font: 16px/1.5 system-ui, "Segoe UI", sans-serif;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.14; letter-spacing: -.035em; }
+h2 { font-size: 1.25rem; line-height: 1.28; }
+h3 { font-size: 1rem; }
+p, small { color: var(--redup); }
+small { display: block; font-size: .875rem; }
+a { color: var(--ungu-gelap); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid #966cd4; outline-offset: 3px; }
+.shell { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
+main { padding-block: 32px 56px; }
+.row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px; }
+
+/* Header tetap ringkas. Menu mengikuti peran pengguna yang sudah terverifikasi. */
+.site-header { background: var(--putih); border-bottom: 1px solid var(--garis); }
+.masthead, .profile, .brand { display: flex; align-items: center; gap: 12px; }
+.masthead { justify-content: space-between; padding-block: 17px; }
+.brand { color: var(--teks); font-size: 1.125rem; font-weight: 750; text-decoration: none; line-height: 1.25; }
+.brand small, .profile small { font-weight: 500; }
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    grid-template-columns: repeat(2, 8px);
+    place-content: center;
+    gap: 3px;
+    border-radius: 14px;
+    background: var(--lavender);
+}
+.brand-mark i { width: 8px; height: 8px; background: var(--ungu); border-radius: 3px; }
+.brand-mark i:last-child { background: #4d9b7b; }
+.profile { flex-wrap: wrap; }
+.profile form { margin: 0; }
+.nav { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 10px; white-space: nowrap; }
+.nav a { padding: 7px 12px; border-radius: 10px; color: var(--redup); font-weight: 650; text-decoration: none; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ungu-gelap); background: var(--lavender); }
+
+/* Panel login memakai ilustrasi kalender dari CSS agar tetap tampil tanpa internet. */
+.login-layout {
+    display: grid;
+    grid-template-columns: 1.12fr 1fr;
+    align-items: stretch;
+    max-width: 860px;
+    margin: clamp(28px, 9vh, 100px) auto;
+    border-radius: 26px;
+    overflow: hidden;
+    border: 1px solid var(--garis);
+    background: var(--putih);
+    box-shadow: 0 17px 50px #4232680d;
+}
+.login-intro {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-height: 355px;
+    gap: 14px;
+    padding: clamp(24px, 5vw, 48px);
+    background: linear-gradient(145deg, #eee3fb, #e3f5ec);
+}
+.login-intro p { max-width: 36ch; }
+.calendar-art {
+    display: grid;
+    grid-template-columns: repeat(3, 14px);
+    justify-self: start;
+    gap: 6px;
+    margin: 8px 0 2px 3px;
+    padding: 16px 12px 10px;
+    border: 2px solid #a388cb;
+    border-top-width: 8px;
+    border-radius: 13px;
+    background: #fff9;
+    transform: rotate(-7deg);
+}
+.calendar-art i { width: 14px; height: 14px; border-radius: 4px; background: #e5d5f7; }
+.calendar-art i:nth-child(5) { background: #a3d9c4; }
+.login { display: grid; align-content: center; gap: 12px; border: 0; margin: 0; padding: clamp(24px, 5vw, 44px); }
+.login form { display: grid; gap: 15px; }
+.login button { width: 100%; margin-top: 4px; }
+
+/* Panel kerja, kartu kelas, dan formulir menggunakan jarak yang konsisten. */
+.page-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.page-intro p, section > h1 + p, section > h2 + p { margin-top: 7px; }
+section { padding: clamp(16px, 3vw, 25px); margin-bottom: 16px; border: 1px solid var(--garis); border-radius: var(--radius); background: var(--putih); }
+section > h2, section > h3 { margin-bottom: 10px; }
+section > p + p { margin-top: 8px; }
+.section-head { margin-bottom: 15px; }
+.class-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.class-grid .badge { margin-bottom: 10px; }
+.roster { padding: 0; margin: 8px 0; list-style: none; }
+.roster li { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--garis); padding: 8px 0; }
+.roster form { margin: 0; }
+form { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+section > form, section > details { margin-top: 13px; }
+label { display: grid; gap: 5px; min-width: 0; font-weight: 650; font-size: .9rem; }
+input, select, textarea, button, .button { font: inherit; }
+input, select, textarea { max-width: 100%; min-height: 42px; padding: 8px 10px; border: 1px solid #cfc4dc; border-radius: 10px; color: var(--teks); background: var(--putih); }
+textarea { min-width: min(290px, 66vw); min-height: 76px; resize: vertical; }
+input[type="checkbox"] { min-height: auto; }
+button, .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 8px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--ungu);
+    color: var(--putih);
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+}
+button:hover, .button:hover { background: var(--ungu-gelap); }
+.quiet { background: var(--lavender); color: var(--ungu-gelap); }
+.quiet:hover { background: #e7d9f7; }
+.danger { color: var(--merah); background: var(--merah-muda); }
+.danger:hover { background: #f9dce4; }
+details { margin-block: 10px; padding: 10px 12px; border: 1px solid var(--garis); border-radius: 12px; }
+details[open] > summary { margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 700; color: var(--ungu-gelap); }
+fieldset { border: 1px solid var(--garis); border-radius: 12px; }
+hr { border: 0; border-top: 1px solid var(--garis); margin-block: 15px; }
+
+/* Tabel dapat digulir sendiri di layar kecil. Status juga ditulis dengan teks. */
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--garis); vertical-align: middle; }
+th { font-size: .87rem; background: #f7f3fc; }
+tbody tr:last-child td { border-bottom: 0; }
+.badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: var(--lavender); color: var(--ungu-gelap); font-size: .82rem; font-weight: 700; }
+.badge.hijau { color: var(--hijau); background: var(--mint); }
+.badge.kuning { color: var(--cokelat); background: var(--kuning); }
+.badge.merah { color: var(--merah); background: var(--merah-muda); }
+.notice, .empty { padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; background: var(--mint); color: var(--hijau); }
+.error { background: var(--merah-muda); color: var(--merah); }
+.empty { background: #f7f3fc; color: var(--redup); }
+.back { margin-bottom: 14px; }
+.detail-head { background: linear-gradient(130deg, #fff, #f2eafa); }
+.detail-head h1 { margin-bottom: 8px; }
+.detail-head .row { align-items: start; margin-bottom: 12px; }
+.record { padding: 10px 0; border-bottom: 1px solid var(--garis); }
+
+@media (max-width: 680px) {
+    main { padding-top: 22px; }
+    .login-layout { grid-template-columns: 1fr; }
+    .login-intro { min-height: auto; }
+    .calendar-art { display: none; }
+    .profile { justify-content: end; gap: 6px; font-size: .85rem; }
+    .scroll > table { min-width: 490px; }
+    .brand { font-size: .95rem; }
+    .brand-mark { width: 36px; height: 36px; flex-basis: 36px; }
+}
